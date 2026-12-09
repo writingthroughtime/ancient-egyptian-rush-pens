@@ -1,0 +1,9 @@
+[
+  {
+    "id": "placeholder",
+    "title": "Figure 1 · placeholder",
+    "stat": "To be replaced once the paper is final.",
+    "figure": "",
+    "caption": "Each entry in <code>data/sections.json</code> becomes one card: a title, an optional one-line statistic, a figure from <code>figures/</code> and a caption."
+  }
+]
