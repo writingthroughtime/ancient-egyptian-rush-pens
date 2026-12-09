@@ -1,12 +1,12 @@
-# The Tip of the Pen
+# Did Scribes Chew Their Pens?
 
-MATLAB code, data and supplementary material for the study of Egyptian scribes' pens:
+MATLAB code, data and supplementary material for the study of ancient Egyptian rush pens:
 the shape of the nib recovered from the ink of hieratic manuscripts, tested against
 reconstructed pens.
 
 This repository accompanies the paper:
 
-> Casey, C. (in preparation). "The Tip of the Pen." PAPER_REF
+> Casey, C. (in preparation). "Did Scribes Chew Their Pens?"
 
 Repository: https://github.com/writingthroughtime/ancient-egyptian-rush-pens
 
