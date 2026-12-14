@@ -1,0 +1,74 @@
+[
+ {
+  "pen": 1,
+  "name": "Round, cut once",
+  "nib": "round (cut once)",
+  "chewing": "unchewed",
+  "chewed": false,
+  "preparation": "one oblique cut, unchewed",
+  "description": "One slanted cut across the end of the rush, the shell touching the page. The simplest pen to make and the fastest; writes comfortably."
+ },
+ {
+  "pen": 2,
+  "name": "Chisel, cut twice",
+  "nib": "chisel (cut twice)",
+  "chewing": "unchewed",
+  "chewed": false,
+  "preparation": "oblique cut and a second cut crossways, unchewed",
+  "description": "An oblique cut followed by a second cut crossways, leaving a chisel-shaped nib of shell. More precise strokes than pen 1 at the cost of one more cut. Visually the closest match to most surviving pens."
+ },
+ {
+  "pen": 3,
+  "name": "Round, cut once, chewed after cutting",
+  "nib": "round (cut once)",
+  "chewing": "chewed after cutting",
+  "chewed": true,
+  "preparation": "one oblique cut, then chewed",
+  "description": "Cut once as pen 1, then chewed to fray the fibers of the nib. Cannot be made to produce clean stroke edges."
+ },
+ {
+  "pen": 4,
+  "name": "Chisel, cut twice, chewed after cutting",
+  "nib": "chisel (cut twice)",
+  "chewing": "chewed after cutting",
+  "chewed": true,
+  "preparation": "chisel cut, then chewed",
+  "description": "Cut twice as pen 2, then chewed to fray the fibers of the nib. Stroke width varies, but irregularly and without control."
+ },
+ {
+  "pen": 5,
+  "name": "Round, cut once, chewed before cutting",
+  "nib": "round (cut once)",
+  "chewing": "chewed before cutting",
+  "chewed": true,
+  "preparation": "chewed, then one oblique cut",
+  "description": "The end of the rush chewed first, then cut once as pen 1. Nearest pen for one outlying text whose own footprint lies far outside the cluster of AKU-PAL texts."
+ },
+ {
+  "pen": 6,
+  "name": "Chisel, cut twice, chewed before cutting",
+  "nib": "chisel (cut twice)",
+  "chewing": "chewed before cutting",
+  "chewed": true,
+  "preparation": "chewed, then chisel cut",
+  "description": "The end of the rush chewed first, then cut twice as pen 2. Serifs decent enough for a low pass, edges never clean."
+ },
+ {
+  "pen": 7,
+  "name": "Shell pen",
+  "nib": "shell pen",
+  "chewing": "unchewed",
+  "chewed": false,
+  "preparation": "tongue of shell trimmed square, unchewed",
+  "description": "The oblique cut made by moving the knife away from the body digs in and then glances off the far side of the shell, leaving a flat tongue of shell five to six fibers wide, trimmed square at the end like the nib of a quill. The tongue can be split into two or three tines. Produces thin and thick strokes with ease, the most calligraphic of the test pens."
+ },
+ {
+  "pen": 8,
+  "name": "Pith pen",
+  "nib": "pith pen",
+  "chewing": "unchewed",
+  "chewed": false,
+  "preparation": "shell peeled back, exposed pith cut to a chisel, unchewed",
+  "description": "The shell is broken away like a banana peel to expose a short section of pith, which is then cut to a chisel shape. The spongy pith absorbs water and releases it into the ink as it is pressed, so this pen holds ink longest and most reliably. Many surviving pens have exposed pith coated in ink. Nearest pen for the majority of AKU-PAL texts."
+ }
+]

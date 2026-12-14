@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Tip of the Pen · Writing Through Time</title>
+<title>Did Scribes Chew Their Pens? · Writing Through Time</title>
 <link rel="icon" type="image/svg+xml" href="https://writingthroughtime.github.io/graphics/icons/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.part,.sub,.card{scroll-margin-top:calc(var(--header-height) + 16px)}
 body{
   margin:0;overflow-x:hidden;color:var(--text);line-height:1.55;
   font-family:var(--serif);
@@ -59,8 +60,30 @@ svg text,svg tspan{text-shadow:none}
 .header-sub a:hover{border-color:var(--accent);color:var(--text)}
 
 /* layout */
-main{position:relative;z-index:1;max-width:var(--max-width);margin:0 auto;padding:30px 22px 70px}
-.intro{max-width:780px;margin:0 auto 22px}
+main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:30px 22px 70px;
+  display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:start}
+.content{min-width:0}
+/* table of contents */
+.toc{position:sticky;top:calc(var(--header-height) + 22px);max-height:calc(100vh - var(--header-height) - 44px);
+  overflow-y:auto;padding:4px 0 10px;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.toc .toc-head{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;margin:0 0 10px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:4px 10px 4px 12px;border-left:2px solid var(--line);color:var(--muted);
+  transition:color .12s,border-color .12s,background .12s}
+.toc a:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.toc a.on{color:var(--text);border-left-color:var(--accent)}
+.toc .l1>a{font-family:"PlantinStdBold",var(--serif);font-size:15px;color:var(--text);margin-top:10px}
+.toc .l2>a{padding-left:24px;color:var(--text);opacity:.9}
+.toc .l3>a{padding-left:38px;font-size:13px}
+.toc-toggle{display:none}
+@media (max-width:900px){
+  main{display:block}
+  .toc{position:static;max-height:none;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
+  .toc ul{display:none}.toc.open ul{display:block}
+  .toc-toggle{display:inline-block;margin-left:10px;font-size:12px;color:var(--text);cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+}
+.intro{max-width:780px;margin:0 0 22px}
 .kicker{margin:0 0 .5rem;color:var(--accent);text-transform:uppercase;
   letter-spacing:.12em;font-size:.78rem}
 h1.page-title{font-family:"PlantinStdBold",var(--serif);font-weight:700;
@@ -140,6 +163,39 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);
   color:var(--muted);font-size:12.5px;line-height:1.6}
 .footer-inner a{border-bottom:1px solid rgba(255,255,255,.2)}
 .footer-inner a:hover{border-color:var(--accent);color:var(--text)}
+
+/* 3-D figure */
+.fig3d{position:relative}
+.fig3d svg{width:100%;height:auto;display:block;cursor:grab;user-select:none;touch-action:none}
+.fig3d svg.dragging{cursor:grabbing}
+.pt3{cursor:pointer}
+.pen3{cursor:pointer}
+.axis3{stroke:rgba(255,255,255,.35);stroke-width:1;fill:none}
+.axis3 .front{stroke:rgba(255,255,255,.7)}
+.axlbl{fill:var(--text);font-size:13px;font-family:var(--serif)}
+.tick3{fill:var(--muted);font-size:10.5px;font-family:var(--serif)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:13px;margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%}
+.swtri{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid}
+.yearbar{display:inline-block;width:90px;height:10px;border-radius:3px;background:linear-gradient(90deg,#3b1c8c,#2a7fbf,#39b97f,#e0d94a)}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
+table.res th,table.res td{padding:5px 8px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap}
+table.res th:first-child,table.res td:first-child,table.res th:nth-child(2),table.res td:nth-child(2),table.res th:nth-child(3),table.res td:nth-child(3){text-align:left}
+table.res th{color:var(--accent);font-weight:normal;letter-spacing:.04em;font-size:12.5px;text-transform:uppercase}
+table.res tr.chewed td{color:var(--muted)}
+.pop-desc{margin:10px 0 0;font-size:15px;line-height:1.5}
+.pop-feat{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.pop-feat b{color:var(--text);font-weight:normal}
+.part{max-width:var(--max-width);margin:34px 0 14px;padding:0 2px}
+.part h2{font-family:"PlantinStdBold",var(--serif);font-weight:700;font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .2rem;line-height:1.1}
+.part p{color:var(--muted);margin:.2rem 0 0;max-width:780px}
+.sub{font-family:"PlantinStdBold",var(--serif);font-size:1.25rem;margin:22px 0 10px;color:var(--accent)}
+.gallery{display:grid;grid-template-columns:1fr;gap:18px;margin:8px 0 6px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;display:block;border-radius:6px;background:#f4efe6}
+.gallery figcaption{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4;text-align:center}
+.missing{padding:26px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:6px}
 </style>
 </head>
 <body>
@@ -154,44 +210,87 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);
 </header>
 
 <main>
+  <nav class="toc" id="toc" aria-label="Contents"><p class="toc-head">Contents<span class="toc-toggle" id="toctoggle">show</span></p><ul id="toclist"></ul></nav>
+  <div class="content">
   <div class="intro">
-    <p class="kicker">Hieratic · Supplementary Material</p>
-    <h1 class="page-title">The Tip of the Pen</h1>
+    <h1 class="page-title">Did Scribes Chew Their Pens?</h1>
     <p>Supplementary material for the paper: PAPER_REF.</p>
-    <p>Nib footprints recovered from the ink of hieratic manuscripts in the
-       <a href="https://aku-pal.uni-mainz.de/" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,255,255,.25)">AKU-PAL</a>
-       database, and from writing tests with reconstructed pens.</p>
   </div>
-  <div class="toolbar" id="toolbar"></div>
-  <div id="view"><div class="loading">Loading…</div></div>
+  <div class="part" id="experiments" style="margin-top:10px">
+    <h2>Experiments</h2>
+    <p>The reconstructed pens, inks and supports, and other components.</p>
+  </div>
+  <p class="sub" id="pen-tests">Pen Tests</p>
+  <div id="view-pen-tests"></div>
+  <p class="sub" id="water-absorption">Water Absorption</p>
+  <div id="view-water-absorption"></div>
+  <p class="sub" id="ptahhotep">Ptahhotep test line</p>
+  <div id="view-ptahhotep"></div>
+
+  <div class="part" id="nib-finder">
+    <h2>Nib Finder results</h2>
+    <p>Nib Finder run on the signs of <span id="nTexts2">292</span> AKU-PAL texts and on the directed stroke test of the eight pens,
+       and the footprint similarity between every pen and every text.</p>
+  </div>
+
+  <section class="card" id="features" style="margin-bottom:22px">
+    <p class="figtitle">Nib footprints of ancient texts and modern pens</p>
+    <p class="figstat" id="featstat">Drag to rotate. Click a text to open its AKU-PAL page, click a pen for its description.</p>
+    <div class="legend" id="legend"></div>
+    <div class="fig3d" id="fig3d"><div class="loading">Loading…</div></div>
+    <div class="toolbar" style="justify-content:center;margin-top:8px">
+      <label class="chk"><input type="checkbox" id="spin" checked> rotate</label>
+      <button class="btn" id="resetview">reset view</button>
+    </div>
+    <p class="note">Each dot is one AKU-PAL text (colour = date), each triangle one test pen. Axes: angle uncertainty
+       (95 % confidence half-width of the nib angle, degrees), aspect (minor over major axis of the nib ellipse) and width
+       dispersion (spread of stroke width within a direction). The same three features define footprint similarity.</p>
+  </section>
+
+  <section class="card" id="results" style="margin-bottom:22px">
+    <p class="figtitle">Results</p>
+    <p class="figstat" id="resstat"></p>
+    <div id="restable"></div>
+    <p class="note">Footprint similarity is exp(−d²/2), d the Euclidean distance between two footprints over the three
+       features, each standardised by its standard deviation across the AKU-PAL texts. 1 is an identical footprint,
+       0.61 is one standard deviation off in a single feature. Nearest pen of a text = the pen with the highest similarity.</p>
+  </section>
+
+  <div id="view-nib-finder"></div>
+  </div>
 </main>
 
 <footer>
   <div class="footer-inner">
     Code, data and figures in the
     <a href="https://github.com/writingthroughtime/ancient-egyptian-rush-pens" target="_blank" rel="noopener">project repository</a>.
+    Sign images and text metadata from <a href="https://aku-pal.uni-mainz.de/" target="_blank" rel="noopener">AKU-PAL</a>.
     Part of <a href="https://writingthroughtime.github.io/" target="_blank" rel="noopener">Writing Through Time</a>.
   </div>
 </footer>
 <div class="tip" id="tip"></div>
 
 <script>
-/* Boilerplate carried over from hieratic-complexity-and-sign-names. The page is one HTML
-   file plus pre-generated JSON in data/ and static figures in figures/. Sections are
-   listed in data/sections.json and rendered below; nothing is computed in the browser. */
+/* One HTML file plus pre-generated JSON in data/ and static SVG figures in figures/,
+   all written by compare_pens_akupal.m. Nothing is computed in the browser beyond
+   the projection of the 3-D scatter. */
 const SVG_NS="http://www.w3.org/2000/svg";
 const tip=document.getElementById("tip");
 
-/* ---- iris colormap (Casey): cosine RGB sweep over theta in [0, 4*pi/3] ----
-   Reproduces iris.m exactly. t in [0,1] -> red→orange→yellow→green→teal→blue. */
+/* iris colormap (iris.m): cosine RGB sweep, t in [0,1] -> red, orange, yellow, green, teal, blue */
 function iris(t){
   t=Math.max(0,Math.min(1,t));
-  const TWO=Math.PI*2, fPurple=TWO/3;
-  const th=t*(TWO-fPurple);
+  const TWO=Math.PI*2, th=t*(TWO-TWO/3);
   const ch=v=>Math.round(255*((Math.cos(v)+1)/2)).toString(16).padStart(2,"0");
   return "#"+ch(th)+ch(th-TWO/3)+ch(th-2*TWO/3);
 }
-
+/* colour for the texts by date: dark violet (oldest) through blue and green to yellow (latest) */
+function yearColor(t){
+  const stops=[[59,28,140],[42,127,191],[57,185,127],[224,217,74]];
+  t=Math.max(0,Math.min(1,t))*(stops.length-1); const i=Math.min(Math.floor(t),stops.length-2), f=t-i;
+  const c=stops[i].map((v,k)=>Math.round(v+(stops[i+1][k]-v)*f));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
 function el(tag,attrs={},parent=null){
   const e=tag==="svg"||attrs.ns?document.createElementNS(SVG_NS,tag):document.createElement(tag);
   for(const[k,v]of Object.entries(attrs)){if(k==="ns")continue;if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else e.setAttribute(k,v);}
@@ -199,27 +298,243 @@ function el(tag,attrs={},parent=null){
 }
 function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;tip.style.left=(ev.clientX+12)+"px";tip.style.top=(ev.clientY+12)+"px";}
 function hideTip(){tip.style.opacity=0;}
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+const fmtYear=y=>y<0?`${Math.round(-y)} BCE`:`${Math.round(y)} CE`;
+const fmtP=p=>{if(p==null)return "–";if(p<1e-4){const e=Math.floor(Math.log10(p));return `${(p/10**e).toFixed(1)} × 10<sup>${e}</sup>`;}return p.toFixed(3);};
 
-/* ---- sections: each entry in data/sections.json is {id, title, stat, figure, caption} ----
-   figure is a path under figures/ (svg or png); caption is HTML. */
-async function loadSections(){
-  const view=document.getElementById("view");
-  let sections=[];
-  try{sections=await (await fetch("data/sections.json")).json();}
-  catch(e){view.innerHTML='<div class="loading">No sections yet: add entries to <code>data/sections.json</code>.</div>';return;}
-  view.innerHTML="";
-  const bar=document.getElementById("toolbar");
-  for(const s of sections){
-    const b=el("a",{class:"btn",href:"#"+s.id,text:s.title},bar);
-    const card=el("section",{class:"card",id:s.id},view);
-    card.style.marginBottom="22px";
-    el("p",{class:"figtitle",html:s.title},card);
-    if(s.stat)el("p",{class:"figstat",html:s.stat},card);
-    if(s.figure)el("img",{src:"figures/"+s.figure,alt:s.title,style:"width:100%;height:auto;display:block;background:#f4efe6;border-radius:6px"},card);
-    if(s.caption)el("p",{class:"note",html:s.caption},card);
+let DATA=null, PENS=null;
+
+/* ---------- the 3-D scatter ---------- */
+/* The SVG is built once (so clicks land on stable elements) and update3d() moves
+   its elements when the view rotates. */
+const view3={yaw:-0.6,pitch:0.45,spin:true};
+const W=960,H=620;
+let scene=null;
+function build3d(){
+  const box=document.getElementById("fig3d"); box.innerHTML="";
+  const svg=el("svg",{ns:1,viewBox:`0 0 ${W} ${H}`,class:"plot"},box);
+  const texts=DATA.texts, pens=DATA.pens;
+  const g=el("g",{ns:1},svg);
+  const corners=[];for(const a of[-.5,.5])for(const b of[-.5,.5])for(const c of[-.5,.5])corners.push([a,b,c]);
+  const edges=[];for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){let diff=0;for(let k=0;k<3;k++)if(corners[i][k]!==corners[j][k])diff++;if(diff===1)edges.push([i,j]);}
+  const ax=el("g",{ns:1,class:"axis3"},g);
+  const edgeEls=edges.map(()=>el("line",{ns:1},ax));
+  const axisEls=[0,1,2].map(()=>el("line",{ns:1,class:"front"},ax));
+  const labels=["angle uncertainty (deg)","aspect b/a","width dispersion"];
+  const labelEls=labels.map(l=>{const t=el("text",{ns:1,class:"axlbl"},g);t.textContent=l;return t;});
+  const tickEls=[0,1,2].map(()=>[0,0.5,1].map(()=>el("text",{ns:1,class:"tick3"},g)));
+  const pts=el("g",{ns:1},g);
+  const years=texts.map(t=>t.midYear), ymin=Math.min(...years), ymax=Math.max(...years);
+  const items=[];
+  for(const t of texts){
+    const col=yearColor((t.midYear-ymin)/(ymax-ymin||1));
+    const c=el("circle",{ns:1,r:4.2,fill:col,"fill-opacity":.8,stroke:"rgba(0,0,0,.45)","stroke-width":.6,class:"pt3"},pts);
+    c.addEventListener("mousemove",ev=>showTip(ev,`<b>${t.name}</b> · ${t.epoch}, ${fmtYear(t.midYear)}<br>nearest pen #${t.nearestPen} · ${t.nSigns} signs · click to open in AKU-PAL`));
+    c.addEventListener("mouseleave",hideTip);
+    c.addEventListener("click",ev=>{ev.stopPropagation();if(t.url)window.open(t.url,"_blank","noopener");});
+    items.push({d:t,kind:"text",node:c});
+  }
+  for(const q of pens){
+    const col=iris((q.pen-1)/(pens.length-1));
+    const grp=el("g",{ns:1,class:"pen3"},pts);
+    const path=el("path",{ns:1,fill:col,stroke:"#fff","stroke-width":1.4},grp);
+    const lbl=el("text",{ns:1,class:"lbl"},grp); lbl.textContent="#"+q.pen; lbl.style.fontSize="13px";
+    grp.addEventListener("click",ev=>{ev.stopPropagation();openPen(q);});
+    grp.addEventListener("mousemove",ev=>showTip(ev,`<b>pen #${q.pen}</b> · ${q.chewed?"chewed brush":"cut nib"} · click for details`));
+    grp.addEventListener("mouseleave",hideTip);
+    items.push({d:q,kind:"pen",node:grp,path,lbl});
+  }
+  scene={svg,corners,edges,edgeEls,axisEls,labelEls,tickEls,pts,items};
+  // drag to rotate
+  let drag=null;
+  svg.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,yaw:view3.yaw,pitch:view3.pitch,moved:false,id:ev.pointerId};});
+  svg.addEventListener("pointermove",ev=>{
+    if(!drag)return;
+    const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<3)return;          // a click with a slight jitter is still a click
+    if(!drag.moved){svg.setPointerCapture(drag.id);}   // capture only once a drag has started, so plain clicks reach the points
+    drag.moved=true; svg.classList.add("dragging");
+    view3.spin=false; document.getElementById("spin").checked=false;
+    view3.yaw=drag.yaw+dx*0.008; view3.pitch=Math.max(-1.4,Math.min(1.4,drag.pitch+dy*0.008)); update3d();
+  });
+  const end=()=>{drag=null;svg.classList.remove("dragging");};
+  svg.addEventListener("pointerup",end); svg.addEventListener("pointercancel",end);
+  update3d();
+}
+function update3d(){
+  if(!scene)return;
+  const {corners,edges,edgeEls,axisEls,labelEls,tickEls,pts,items}=scene;
+  const getters=[d=>d.alphaCi95Deg,d=>d.aspect,d=>d.widthDispersion];
+  const all=items.map(i=>i.d);
+  const lo=getters.map(g=>Math.min(...all.map(g))), hi=getters.map(g=>Math.max(...all.map(g)));
+  for(let k=0;k<3;k++){const pad=(hi[k]-lo[k])*0.04||0.1;lo[k]-=pad;hi[k]+=pad;}
+  lo[1]=Math.min(lo[1],0); lo[2]=Math.min(lo[2],0);
+  const norm=(d,k)=>(getters[k](d)-lo[k])/(hi[k]-lo[k])-0.5;
+  const cy=Math.cos(view3.yaw),sy=Math.sin(view3.yaw),cp=Math.cos(view3.pitch),sp=Math.sin(view3.pitch);
+  const scale=Math.min(W,H)*0.62, cx=W*0.5, cz=H*0.52;
+  // x to the right, z (width dispersion) up, y (aspect) into the screen; yaw about the vertical axis, then pitch
+  function proj(u,v,w){
+    const x1=u*cy-v*sy, y1=u*sy+v*cy;
+    const z2=w*cp-y1*sp, y2=w*sp+y1*cp;
+    return {X:cx+x1*scale, Y:cz-z2*scale, depth:y2};
+  }
+  edges.forEach(([i,j],n)=>{const a=proj(...corners[i]),b=proj(...corners[j]);const e=edgeEls[n];
+    e.setAttribute("x1",a.X);e.setAttribute("y1",a.Y);e.setAttribute("x2",b.X);e.setAttribute("y2",b.Y);e.setAttribute("stroke-opacity",(a.depth+b.depth)/2>0?.25:.6);});
+  for(let k=0;k<3;k++){
+    const base=[-.5,-.5,-.5], end=base.slice(); end[k]=.5;
+    const a=proj(...base), b=proj(...end), mid=proj(...base.map((v,i)=>v+(i===k?0.5:0)));
+    const e=axisEls[k]; e.setAttribute("x1",a.X);e.setAttribute("y1",a.Y);e.setAttribute("x2",b.X);e.setAttribute("y2",b.Y);
+    const t=labelEls[k];
+    if(k===2){t.setAttribute("x",mid.X-14);t.setAttribute("y",mid.Y);t.setAttribute("text-anchor","end");}
+    else{t.setAttribute("x",mid.X);t.setAttribute("y",mid.Y+26);t.setAttribute("text-anchor","middle");}
+    [0,0.5,1].forEach((f,n)=>{
+      const p=base.slice(); p[k]=-.5+f; const q=proj(...p);
+      const val=lo[k]+f*(hi[k]-lo[k]);
+      const tt=tickEls[k][n];
+      tt.textContent=val>=10?val.toFixed(0):val>=1?val.toFixed(1):val.toFixed(2);
+      if(k===2){tt.setAttribute("x",q.X-6);tt.setAttribute("y",q.Y+4);tt.setAttribute("text-anchor","end");}
+      else{tt.setAttribute("x",q.X);tt.setAttribute("y",q.Y+14);tt.setAttribute("text-anchor","middle");}
+    });
+  }
+  for(const it of items){it.p=proj(norm(it.d,0),norm(it.d,1),norm(it.d,2));}
+  items.sort((a,b)=>b.p.depth-a.p.depth);
+  for(const it of items){
+    const d=0.85+0.3*(it.p.depth+0.5);
+    if(it.kind==="text"){it.node.setAttribute("cx",it.p.X);it.node.setAttribute("cy",it.p.Y);it.node.setAttribute("r",4.2*d);}
+    else{const s=9*d;it.path.setAttribute("d",`M${it.p.X},${it.p.Y-s} L${it.p.X+s*0.9},${it.p.Y+s*0.6} L${it.p.X-s*0.9},${it.p.Y+s*0.6} Z`);
+      it.lbl.setAttribute("x",it.p.X+s+3);it.lbl.setAttribute("y",it.p.Y+4);}
+    pts.appendChild(it.node);                                   // back to front, nodes keep their identity
   }
 }
-loadSections();
+function spinLoop(){ if(view3.spin&&scene){view3.yaw+=0.004;update3d();} requestAnimationFrame(spinLoop); }
+
+/* ---------- pen popover ---------- */
+function openPen(q){
+  hideTip();
+  const info=(PENS||[]).find(p=>p.pen===q.pen)||{name:"",description:""};
+  const bd=el("div",{class:"pop-backdrop"},document.body);
+  const card=el("div",{class:"pop-card"},bd);
+  const head=el("div",{class:"pop-head"},card);
+  el("div",{class:"pop-title",html:`Pen <b>#${q.pen}</b> · ${info.name||""}`},head);
+  const close=el("button",{class:"pop-close",text:"×","aria-label":"close"},head);
+  el("p",{class:"pop-meta",text:info.preparation||(q.chewed?"chewed brush":"cut nib, not chewed")},card);
+  if(info.image){const w=el("div",{class:"pop-glyph"},card);el("img",{src:"figures/"+info.image,alt:info.name,style:"max-height:300px;max-width:100%"},w);}
+  el("p",{class:"pop-desc",text:info.description||""},card);
+  const f=el("div",{class:"pop-feat"},card);
+  const rows=[["aspect b/a",fmt(q.aspect,3)],["width dispersion",fmt(q.widthDispersion,3)],["angle uncertainty",fmt(q.alphaCi95Deg,2)+"°"],["nib angle in the test",fmt(q.alphaDeg,0)+"°"],
+    ["median footprint similarity",fmt(q.medianSimilarity,3)],["nearest pen for",`${q.textsNearest} of ${DATA.stats.nTexts} texts`]];
+  for(const[k,v]of rows){el("span",{text:k},f);el("b",{text:v},f);}
+  const kill=()=>bd.remove();
+  close.addEventListener("click",kill); bd.addEventListener("click",ev=>{if(ev.target===bd)kill();});
+  document.addEventListener("keydown",function esc(ev){if(ev.key==="Escape"){kill();document.removeEventListener("keydown",esc);}});
+}
+
+/* ---------- results table and statistic ---------- */
+function renderResults(){
+  const s=DATA.stats, pens=DATA.pens;
+  const every=s.nWorse===0;
+  document.getElementById("resstat").innerHTML=
+    `${every?`Every one of the ${s.nTexts} texts fits`:`${s.nBetter} of the ${s.nTexts} texts fit`} a cut nib better than any chewed brush: median similarity ${fmt(s.medianCut)} against ${fmt(s.medianChewed,3)}, `+
+    `Wilcoxon signed rank test on the paired per-text differences z = ${fmt(Math.abs(s.zWilcoxon),1)}, p = ${fmtP(s.pWilcoxon)} (exact sign test p = ${fmtP(s.pSignExact)}).`;
+  const t=el("table",{class:"res"},document.getElementById("restable"));
+  el("tr",{html:"<th>pen</th><th>nib</th><th>chewing</th><th>aspect</th><th>width dispersion</th><th>angle uncertainty</th><th>median similarity</th><th>nearest pen for</th>"},t);
+  for(const q of pens){
+    const info=(PENS||[]).find(p=>p.pen===q.pen)||{};
+    const nib=info.nib||info.name||(q.chewed?"chewed brush":"cut nib"), chew=info.chewing||(q.chewed?"chewed":"unchewed");
+    const tr=el("tr",{class:q.chewed?"chewed":""},t);
+    tr.innerHTML=`<td><span class="sw" style="background:${iris((q.pen-1)/(pens.length-1))};margin-right:6px"></span>#${q.pen}</td><td>${nib}</td><td>${chew}</td>`+
+      `<td>${fmt(q.aspect,3)}</td><td>${fmt(q.widthDispersion,3)}</td><td>${fmt(q.alphaCi95Deg,2)}°</td><td>${fmt(q.medianSimilarity,3)}</td><td>${q.textsNearest} (${fmt(100*q.textsNearest/s.nTexts,1)} %)</td>`;
+    tr.style.cursor="pointer"; tr.addEventListener("click",()=>openPen(q));
+  }
+  const lg=document.getElementById("legend");
+  lg.innerHTML=`<span><span class="yearbar"></span> texts, ${fmtYear(Math.min(...DATA.texts.map(t=>t.midYear)))} to ${fmtYear(Math.max(...DATA.texts.map(t=>t.midYear)))}</span>`+
+    pens.map(q=>`<span><span class="swtri" style="border-bottom-color:${iris((q.pen-1)/(pens.length-1))}"></span>#${q.pen}${q.chewed?" (chewed)":""}</span>`).join("");
+}
+
+/* ---------- cards from data/sections.json ----------
+   Each entry: {id, part, title, stat, figure, images, caption}. part is "pen-tests",
+   "water-absorption", "ptahhotep" or "nib-finder" and decides where the card goes. figure is one file in
+   figures/; images is a list of {file, caption} shown as a gallery grid. Both optional. */
+const PARTS={"pen-tests":"view-pen-tests","water-absorption":"view-water-absorption","ptahhotep":"view-ptahhotep","nib-finder":"view-nib-finder"};
+function imgOrNote(parent,file,alt,style){
+  const img=el("img",{src:"figures/"+file,alt:alt||file,style:style||""},parent);
+  img.addEventListener("error",()=>{img.replaceWith(el("div",{class:"missing",html:`<code>figures/${file}</code> is not there yet.`}));});
+  return img;
+}
+async function loadSections(){
+  let sections=[];
+  try{sections=await (await fetch("data/sections.json")).json();}catch(e){return;}
+  for(const s of sections){
+    const host=document.getElementById(PARTS[s.part]||"view-nib-finder");
+    const card=el("section",{class:"card",id:s.id},host); card.style.marginBottom="22px";
+    el("p",{class:"figtitle",html:s.title},card);
+    if(s.stat)el("p",{class:"figstat",html:s.stat},card);
+    if(s.figure)imgOrNote(card,s.figure,s.title,"width:100%;height:auto;display:block;background:#f4efe6;border-radius:6px");
+    if(Array.isArray(s.images)&&s.images.length){
+      const g=el("div",{class:"gallery"},card);
+      for(const im of s.images){const f=el("figure",{},g);imgOrNote(f,im.file,im.caption||im.file);if(im.caption)el("figcaption",{html:im.caption},f);}
+    }
+    if(s.caption)el("p",{class:"note",html:s.caption},card);
+  }
+  for(const[part,hostId]of Object.entries(PARTS)){
+    const host=document.getElementById(hostId);
+    if(part!=="nib-finder"&&!host.children.length)host.appendChild(el("div",{class:"missing",html:`No entries yet: add cards with <code>"part": "${part}"</code> to <code>data/sections.json</code>.`}));
+  }
+  buildToc(sections);
+}
+
+/* ---------- table of contents (left column) ----------
+   Experiments > Pen Tests / Water Absorption > cards, and Nib Finder results > the two
+   built-in cards and the nib-finder cards. The entry of the section nearest the top of the
+   window is marked. */
+function buildToc(sections){
+  const list=document.getElementById("toclist"); list.innerHTML="";
+  const strip=h=>h.replace(/<[^>]+>/g,"");
+  const cardsOf=part=>sections.filter(s=>s.part===part).map(s=>[s.id,strip(s.title)]);
+  const tree=[
+    ["experiments","Experiments",[
+      ["pen-tests","Pen Tests",cardsOf("pen-tests")],
+      ["water-absorption","Water Absorption",cardsOf("water-absorption")],
+      ["ptahhotep","Ptahhotep test line",cardsOf("ptahhotep")]]],
+    ["nib-finder","Nib Finder results",[
+      ["features","Nib footprints, 3-D figure",[]],
+      ["results","Results table",[]],
+      ...cardsOf("nib-finder").map(([id,t])=>[id,t,[]])]]];
+  const add=(parent,id,title,level)=>{const li=el("li",{class:"l"+level},parent);el("a",{href:"#"+id,text:title,"data-target":id},li);return li;};
+  for(const[id,t,subs]of tree){
+    add(list,id,t,1);
+    for(const[id2,t2,cards]of subs){
+      add(list,id2,t2,2);
+      for(const[id3,t3]of cards)add(list,id3,t3,3);
+    }
+  }
+  // current section: the last heading or card that has scrolled past the top of the window
+  const links=[...list.querySelectorAll("a")];
+  const targets=links.map(a=>document.getElementById(a.dataset.target)).filter(Boolean);
+  function mark(){
+    const y=window.scrollY+parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height"))+40;
+    let cur=targets[0];
+    for(const t of targets){if(t.offsetTop<=y)cur=t;}
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=targets[targets.length-1];   // at the bottom the last entry is current
+    for(const a of links)a.classList.toggle("on",cur&&a.dataset.target===cur.id);
+    const on=list.querySelector("a.on"); if(on&&on.scrollIntoViewIfNeeded)on.scrollIntoViewIfNeeded(false);
+  }
+  window.addEventListener("scroll",mark,{passive:true}); window.addEventListener("resize",mark); mark();
+  const tg=document.getElementById("toctoggle"), toc=document.getElementById("toc");
+  tg.addEventListener("click",()=>{toc.classList.toggle("open");tg.textContent=toc.classList.contains("open")?"hide":"show";});
+  list.addEventListener("click",()=>{if(toc.classList.contains("open")){toc.classList.remove("open");tg.textContent="show";}});
+}
+
+async function main(){
+  try{
+    [DATA,PENS]=await Promise.all([(await fetch("data/features.json")).json(),(await fetch("data/pens.json")).json().catch(()=>[])]);
+  }catch(e){document.getElementById("fig3d").innerHTML='<div class="loading">data/features.json is missing: run compare_pens_akupal.m with saveSiteData = true.</div>';return;}
+  for(const id of["nTexts","nTexts2"]){const e=document.getElementById(id);if(e)e.textContent=DATA.stats.nTexts;}   // the spans are optional
+  renderResults(); build3d(); spinLoop();
+  document.getElementById("spin").addEventListener("change",ev=>{view3.spin=ev.target.checked;});
+  document.getElementById("resetview").addEventListener("click",()=>{view3.yaw=-0.6;view3.pitch=0.45;update3d();});
+}
+main(); loadSections();
 </script>
 </body>
 </html>
