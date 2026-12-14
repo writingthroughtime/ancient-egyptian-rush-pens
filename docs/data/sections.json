@@ -56,11 +56,11 @@
     "stat": "",
     "images": [
       {
-        "file": "experiments/water_absorption_placeholder.jpg",
-        "caption": "Replace with the cross-section and exterior photographs."
+        "file": "experiments/water_absorption.png",
+        "caption": "Left: unchewed rush, exterior and interior; right: chewed rush, interior and exterior."
       }
     ],
-    "caption": "The pigment coats the outside of the rush to the depth of the liquid, the water is drawn up the pith well above it."
+    "caption": "The pigment coats the outside of the unchewed rush to the depth of the liquid, the water is drawn up the pith well above it. The chewed rush draws ink into the interior at full pigment saturation."
   },
   {
     "id": "ptahhotep-original",
