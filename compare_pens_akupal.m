@@ -290,7 +290,7 @@ title(sprintf('%.0f %% of texts fit a cut nib better', 100 * mean(diffCat > 0)))
 %% Save figures
 
 if saveFigures
-    names = {'pens_akupal_matrix', 'pens_akupal_features', 'pens_akupal_width_dispersion', 'pens_akupal_chewed_vs_cut', 'pens_akupal_chewed_vs_cut_difference'};
+    names = {'pens_akupal_matrix', 'pens_akupal_features', 'pens_akupal_width_dispersion', 'pens_akupal_chewed_vs_cut'};   % figure 5 (the difference histogram) is not saved: it is not shown on the site
     for f = 1:numel(names)
         print(figure(f), '-dsvg', '-painters', fullfile(figuresDir, [names{f} '.svg']));
     end

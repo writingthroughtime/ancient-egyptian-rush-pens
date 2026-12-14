@@ -178,6 +178,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:50%}
 .swtri{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid}
+.swsq{display:inline-block;width:11px;height:11px}
 .yearbar{display:inline-block;width:90px;height:10px;border-radius:3px;background:linear-gradient(90deg,#3b1c8c,#2a7fbf,#39b97f,#e0d94a)}
 table.res{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}
 table.res th,table.res td{padding:5px 8px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap}
@@ -242,7 +243,7 @@ table.res tr.chewed td{color:var(--muted)}
       <label class="chk"><input type="checkbox" id="spin" checked> rotate</label>
       <button class="btn" id="resetview">reset view</button>
     </div>
-    <p class="note">Each dot is one AKU-PAL text (colour = date), each triangle one test pen. Axes: angle uncertainty
+    <p class="note">Each dot is one AKU-PAL text (colour = date), each triangle one cut nib, each square one chewed brush. Axes: angle uncertainty
        (95 % confidence half-width of the nib angle, degrees), aspect (minor over major axis of the nib ellipse) and width
        dispersion (spread of stroke width within a direction). The same three features define footprint similarity.</p>
   </section>
@@ -401,7 +402,9 @@ function update3d(){
   for(const it of items){
     const d=0.85+0.3*(it.p.depth+0.5);
     if(it.kind==="text"){it.node.setAttribute("cx",it.p.X);it.node.setAttribute("cy",it.p.Y);it.node.setAttribute("r",4.2*d);}
-    else{const s=9*d;it.path.setAttribute("d",`M${it.p.X},${it.p.Y-s} L${it.p.X+s*0.9},${it.p.Y+s*0.6} L${it.p.X-s*0.9},${it.p.Y+s*0.6} Z`);
+    else{const s=9*d, X=it.p.X, Y=it.p.Y;
+      // cut nibs are triangles, chewed brushes squares
+      it.path.setAttribute("d",it.d.chewed?`M${X-s*0.75},${Y-s*0.75} h${s*1.5} v${s*1.5} h${-s*1.5} Z`:`M${X},${Y-s} L${X+s*0.9},${Y+s*0.6} L${X-s*0.9},${Y+s*0.6} Z`);
       it.lbl.setAttribute("x",it.p.X+s+3);it.lbl.setAttribute("y",it.p.Y+4);}
     pts.appendChild(it.node);                                   // back to front, nodes keep their identity
   }
@@ -448,7 +451,7 @@ function renderResults(){
   }
   const lg=document.getElementById("legend");
   lg.innerHTML=`<span><span class="yearbar"></span> texts, ${fmtYear(Math.min(...DATA.texts.map(t=>t.midYear)))} to ${fmtYear(Math.max(...DATA.texts.map(t=>t.midYear)))}</span>`+
-    pens.map(q=>`<span><span class="swtri" style="border-bottom-color:${iris((q.pen-1)/(pens.length-1))}"></span>#${q.pen}${q.chewed?" (chewed)":""}</span>`).join("");
+    pens.map(q=>{const c=iris((q.pen-1)/(pens.length-1));return q.chewed?`<span><span class="swsq" style="background:${c}"></span>#${q.pen} (chewed)</span>`:`<span><span class="swtri" style="border-bottom-color:${c}"></span>#${q.pen} (unchewed)</span>`;}).join("");
 }
 
 /* ---------- cards from data/sections.json ----------

@@ -87,14 +87,6 @@
     "part": "nib-finder"
   },
   {
-    "id": "difference",
-    "title": "Per-text difference between the two categories",
-    "stat": "",
-    "figure": "pens_akupal_chewed_vs_cut_difference.svg",
-    "caption": "Best cut-nib similarity minus best chewed-brush similarity for every text. Zero in black, the median in red. Figure 5 of <code>compare_pens_akupal.m</code>.",
-    "part": "nib-finder"
-  },
-  {
     "id": "matrix",
     "title": "Footprint similarity of every text to every pen",
     "stat": "",
