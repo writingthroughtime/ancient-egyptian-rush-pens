@@ -194,8 +194,30 @@ table.res tr.chewed td{color:var(--muted)}
 .sub{font-family:"PlantinStdBold",var(--serif);font-size:1.25rem;margin:22px 0 10px;color:var(--accent)}
 .gallery{display:grid;grid-template-columns:1fr;gap:18px;margin:8px 0 6px}
 .gallery figure{margin:0}
-.gallery img{width:100%;height:auto;display:block;border-radius:6px;background:#f4efe6}
+.gallery img{width:100%;height:auto;display:block;border-radius:6px}
 .gallery figcaption{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4;text-align:center}
+/* photo gallery: a looping carousel, only the slots near the viewport hold an <img> */
+.carousel{position:relative;margin:6px 0 4px;overflow:hidden;border-radius:6px}
+.carousel .track{position:relative;height:var(--slot-h,360px)}
+.carousel .slot{position:absolute;top:0;width:var(--slot-w,420px);padding:0 8px;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;will-change:transform}
+.carousel .slot img{width:100%;height:calc(var(--slot-h,360px) - 54px);object-fit:contain;display:block;
+  border-radius:6px;background:rgba(255,255,255,.03);cursor:zoom-in}
+.carousel .slot .cap{color:var(--muted);font-size:13px;line-height:1.35;text-align:center;margin-top:6px;
+  max-height:40px;overflow:hidden;width:100%}
+.carousel .slot .cap b{color:var(--text);font-weight:normal}
+.carousel .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;
+  border-radius:999px;border:1px solid var(--line);background:rgba(5,5,5,.7);color:var(--text);
+  font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(4px);transition:background .15s}
+.carousel .nav:hover{background:rgba(220,199,160,.18)}
+.carousel .nav.prev{left:8px}.carousel .nav.next{right:8px}
+.carousel.dragging{cursor:grabbing}
+.carousel .pos{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--muted);
+  background:rgba(5,5,5,.6);padding:2px 8px;border-radius:999px}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(3,3,3,.9);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px}
+.lightbox .cap{color:var(--muted);margin-top:12px;font-size:14px;text-align:center;max-width:900px}
 .missing{padding:26px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:6px}
 </style>
 </head>
@@ -221,12 +243,12 @@ table.res tr.chewed td{color:var(--muted)}
     <h2>Experiments</h2>
     <p>The reconstructed pens, inks and supports, and other components.</p>
   </div>
+  <p class="sub" id="ptahhotep">Ptahhotep test line</p>
+  <div id="view-ptahhotep"></div>
   <p class="sub" id="pen-tests">Pen Tests</p>
   <div id="view-pen-tests"></div>
   <p class="sub" id="water-absorption">Water Absorption</p>
   <div id="view-water-absorption"></div>
-  <p class="sub" id="ptahhotep">Ptahhotep test line</p>
-  <div id="view-ptahhotep"></div>
 
   <div class="part" id="nib-finder">
     <h2>Nib Finder results</h2>
@@ -258,6 +280,14 @@ table.res tr.chewed td{color:var(--muted)}
   </section>
 
   <div id="view-nib-finder"></div>
+
+  <div class="part" id="gallery">
+    <h2>Photo gallery</h2>
+    <p>Photographs from the work. Click a photo to see it at full size.</p>
+  </div>
+  <section class="card" id="gallery-carousel" style="margin-bottom:22px">
+    <div id="carousel"><div class="loading">Loading…</div></div>
+  </section>
   </div>
 </main>
 
@@ -472,10 +502,13 @@ async function loadSections(){
     const card=el("section",{class:"card",id:s.id},host); card.style.marginBottom="22px";
     el("p",{class:"figtitle",html:s.title},card);
     if(s.stat)el("p",{class:"figstat",html:s.stat},card);
-    if(s.figure)imgOrNote(card,s.figure,s.title,"width:100%;height:auto;display:block;background:#f4efe6;border-radius:6px");
+    // images are shown as they are (a transparent PNG stays transparent); a card can set
+    // "background" (any CSS colour, e.g. "#f4efe6" for the MATLAB SVGs) to put a colour behind its images
+    const bg=s.background?`background:${s.background};`:"";
+    if(s.figure)imgOrNote(card,s.figure,s.title,`width:100%;height:auto;display:block;border-radius:6px;${bg}`);
     if(Array.isArray(s.images)&&s.images.length){
       const g=el("div",{class:"gallery"},card);
-      for(const im of s.images){const f=el("figure",{},g);imgOrNote(f,im.file,im.caption||im.file);if(im.caption)el("figcaption",{html:im.caption},f);}
+      for(const im of s.images){const f=el("figure",{},g);imgOrNote(f,im.file,im.caption||im.file,bg);if(im.caption)el("figcaption",{html:im.caption},f);}
     }
     if(s.caption)el("p",{class:"note",html:s.caption},card);
   }
@@ -496,13 +529,14 @@ function buildToc(sections){
   const cardsOf=part=>sections.filter(s=>s.part===part).map(s=>[s.id,strip(s.title)]);
   const tree=[
     ["experiments","Experiments",[
+      ["ptahhotep","Ptahhotep test line",cardsOf("ptahhotep")],
       ["pen-tests","Pen Tests",cardsOf("pen-tests")],
-      ["water-absorption","Water Absorption",cardsOf("water-absorption")],
-      ["ptahhotep","Ptahhotep test line",cardsOf("ptahhotep")]]],
+      ["water-absorption","Water Absorption",cardsOf("water-absorption")]]],
     ["nib-finder","Nib Finder results",[
       ["features","Nib footprints, 3-D figure",[]],
       ["results","Results table",[]],
-      ...cardsOf("nib-finder").map(([id,t])=>[id,t,[]])]]];
+      ...cardsOf("nib-finder").map(([id,t])=>[id,t,[]])]],
+    ["gallery","Photo gallery",[]]];
   const add=(parent,id,title,level)=>{const li=el("li",{class:"l"+level},parent);el("a",{href:"#"+id,text:title,"data-target":id},li);return li;};
   for(const[id,t,subs]of tree){
     add(list,id,t,1);
@@ -528,6 +562,85 @@ function buildToc(sections){
   list.addEventListener("click",()=>{if(toc.classList.contains("open")){toc.classList.remove("open");tg.textContent="show";}});
 }
 
+/* ---------- photo gallery ----------
+   data/gallery.json lists the photos in order: [{file, caption}], file relative to figures/gallery/.
+   The strip is a ring: slot k shows photo ((k mod n)+n) mod n, so it loops both ways. Only
+   the slots within RESERVE of the visible ones exist in the DOM and hold an <img>, so the
+   photo files are fetched as they come near and dropped again as they go away. */
+const RESERVE=5;
+let GAL=null;
+async function buildGallery(){
+  const box=document.getElementById("carousel");
+  let photos=[];
+  try{photos=await (await fetch("data/gallery.json")).json();}catch(e){}
+  if(!Array.isArray(photos)||!photos.length){box.innerHTML='<div class="missing">No photos yet: put them in <code>figures/gallery/</code> and list them in <code>data/gallery.json</code> (<code>make_gallery_json.py</code> writes the list).</div>';return;}
+  box.innerHTML="";
+  const car=el("div",{class:"carousel"},box);
+  const track=el("div",{class:"track"},car);
+  const prev=el("button",{class:"nav prev","aria-label":"previous",text:"‹"},car);
+  const next=el("button",{class:"nav next","aria-label":"next",text:"›"},car);
+  const pos=el("div",{class:"pos"},car);
+  GAL={photos,n:photos.length,center:0,slots:new Map(),car,track,pos,w:420,h:360};
+  const size=()=>{
+    const W=car.clientWidth||900;
+    const perView=W>=1100?3:W>=700?2:1;
+    GAL.w=Math.floor(W/perView); GAL.h=Math.round(Math.min(420,Math.max(260,GAL.w*0.8)));
+    car.style.setProperty("--slot-w",GAL.w+"px"); car.style.setProperty("--slot-h",GAL.h+"px");
+    layoutGallery();
+  };
+  window.addEventListener("resize",size); size();
+  const step=d=>{animateTo(Math.round(GAL.center)+d);};
+  prev.addEventListener("click",()=>step(-1)); next.addEventListener("click",()=>step(1));
+  // drag with the pointer
+  let drag=null;
+  car.addEventListener("pointerdown",ev=>{if(ev.target.closest(".nav"))return;drag={x:ev.clientX,c:GAL.center,moved:false,id:ev.pointerId};});
+  car.addEventListener("pointermove",ev=>{if(!drag)return;const dx=ev.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<4)return;
+    if(!drag.moved){car.setPointerCapture(drag.id);car.classList.add("dragging");}drag.moved=true;GAL.center=drag.c-dx/GAL.w;layoutGallery();});
+  const end=()=>{if(drag&&drag.moved)animateTo(Math.round(GAL.center));drag=null;car.classList.remove("dragging");};
+  car.addEventListener("pointerup",end); car.addEventListener("pointercancel",end);
+  // horizontal wheel or trackpad
+  let wheelAcc=0, wheelTimer=null;
+  car.addEventListener("wheel",ev=>{const d=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:(ev.shiftKey?ev.deltaY:0);if(!d)return;ev.preventDefault();
+    wheelAcc+=d; GAL.center+=d/GAL.w; layoutGallery(); clearTimeout(wheelTimer); wheelTimer=setTimeout(()=>animateTo(Math.round(GAL.center)),120);},{passive:false});
+  car.addEventListener("keydown",ev=>{if(ev.key==="ArrowLeft")step(-1);if(ev.key==="ArrowRight")step(1);}); car.tabIndex=0;
+}
+function animateTo(target){
+  const from=GAL.center, t0=performance.now(), dur=260;
+  function tick(now){const u=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-u,3);GAL.center=from+(target-from)*e;layoutGallery();if(u<1)requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+}
+function layoutGallery(){
+  if(!GAL)return;
+  const {photos,n,center,slots,track,car,w,h,pos}=GAL;
+  const W=car.clientWidth||900, perView=Math.max(1,Math.round(W/w));
+  const first=Math.floor(center-perView/2), last=Math.ceil(center+perView/2);
+  const lo=first-RESERVE, hi=last+RESERVE;
+  for(const[k,node]of slots){if(k<lo||k>hi){node.remove();slots.delete(k);}}
+  for(let k=lo;k<=hi;k++){
+    let node=slots.get(k);
+    if(!node){
+      const ph=photos[((k%n)+n)%n];
+      node=el("div",{class:"slot"},track);
+      const img=el("img",{src:"figures/gallery/"+ph.file,alt:ph.caption||ph.file,loading:"lazy",decoding:"async"},node);
+      img.addEventListener("error",()=>{img.replaceWith(el("div",{class:"missing",text:ph.file+" is not there yet"}));});
+      img.addEventListener("click",ev=>{if(car.classList.contains("dragging"))return;openLightbox(ph);});
+      el("div",{class:"cap",html:ph.caption||("<b>"+ph.file+"</b>")},node);
+      slots.set(k,node);
+    }
+    node.style.transform=`translateX(${(W-w)/2+(k-center)*w}px)`;
+  }
+  const cur=((Math.round(center)%n)+n)%n;
+  pos.textContent=`${cur+1} / ${n}`;
+}
+function openLightbox(ph){
+  const lb=el("div",{class:"lightbox"},document.body);
+  el("img",{src:"figures/gallery/"+ph.file,alt:ph.caption||ph.file},lb);
+  el("div",{class:"cap",html:ph.caption||ph.file},lb);
+  const kill=()=>lb.remove();
+  lb.addEventListener("click",kill);
+  document.addEventListener("keydown",function esc(ev){if(ev.key==="Escape"){kill();document.removeEventListener("keydown",esc);}});
+}
+
 async function main(){
   try{
     [DATA,PENS]=await Promise.all([(await fetch("data/features.json")).json(),(await fetch("data/pens.json")).json().catch(()=>[])]);
@@ -537,7 +650,7 @@ async function main(){
   document.getElementById("spin").addEventListener("change",ev=>{view3.spin=ev.target.checked;});
   document.getElementById("resetview").addEventListener("click",()=>{view3.yaw=-0.6;view3.pitch=0.45;update3d();});
 }
-main(); loadSections();
+main(); loadSections(); buildGallery();
 </script>
 </body>
 </html>

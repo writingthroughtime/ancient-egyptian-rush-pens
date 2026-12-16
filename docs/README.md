@@ -17,20 +17,28 @@ docs/
                          test statistics; written by compare_pens_akupal.m (saveSiteData)
     pens.json            name and description of each pen, shown when a pen is clicked
                          (edit by hand; an optional "image" field names a file in figures/)
+    gallery.json         the gallery photos in order: [{file, caption}]
     sections.json        the cards: id, part, title, stat, figure (one file in figures/),
-                         images (a list of {file, caption} shown as a gallery), caption (HTML).
+                         images (a list of {file, caption} shown as a gallery), caption (HTML),
+                         background (optional CSS colour behind the images, images are
+                         otherwise shown as they are, transparency included).
                          part is "pen-tests", "water-absorption", "ptahhotep" or
                          "nib-finder" and decides
                          which section of the page the card goes in
   figures/               SVG figures written by compare_pens_akupal.m (saveFigures)
     experiments/         photographs of the experiments, referenced from sections.json
+    gallery/             the photo gallery (carousel at the bottom of the page)
+  make_gallery_json.py   writes data/gallery.json from figures/gallery/: new photos get their
+                         file name as the caption, captions already written are kept,
+                         deleted photos are dropped. Run it after changing the folder.
+  add_gallery.py         one-time patch that put the gallery into index.html (done)
   .nojekyll              keeps GitHub Pages from running Jekyll on the folder
 ```
 
 ## What the page shows
 
-The page has two parts. **Experiments**, with the subsections **Pen Tests**,
-**Water Absorption** and **Ptahhotep test line**, holds photograph galleries from `sections.json` (file names under
+The page has two parts. **Experiments**, with the subsections **Ptahhotep test line**,
+**Pen Tests** and **Water Absorption**, holds photograph galleries from `sections.json` (file names under
 `figures/experiments/`, a card whose file is missing says so). **Nib Finder results** holds:
 
 1. **Nib footprints of ancient texts and modern pens**: the three features (angle
