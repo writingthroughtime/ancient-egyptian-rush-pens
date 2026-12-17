@@ -406,7 +406,7 @@ function update3d(){
   // x to the right, z (width dispersion) up, y (aspect) into the screen; yaw about the vertical axis, then pitch
   function proj(u,v,w){
     const x1=u*cy-v*sy, y1=u*sy+v*cy;
-    const z2=w*cp-y1*sp, y2=w*sp+y1*cp;
+    const z2=w*cp+y1*sp, y2=y1*cp-w*sp;          // tilt about the screen x axis: positive pitch lifts the far side (view from above)
     return {X:cx+x1*scale, Y:cz-z2*scale, depth:y2};
   }
   edges.forEach(([i,j],n)=>{const a=proj(...corners[i]),b=proj(...corners[j]);const e=edgeEls[n];

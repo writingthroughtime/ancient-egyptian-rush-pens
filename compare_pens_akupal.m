@@ -261,6 +261,7 @@ end
 xlim(xl); xticks(1:numel(epochs)); xticklabels(epochs); set(gca, 'TickLabelInterpreter', 'none'); xtickangle(30)
 ylabel('width dispersion'); legend('Location', 'eastoutside')
 title('Width dispersion: AKU-PAL texts as circles by epoch, modern pens as lines')
+view(320.4879, 16.2921) % view shown in paper
 
 %% Figure 4: best similarity per category, cut nibs against chewed brushes (the paper figure)
 
