@@ -46,8 +46,17 @@
     "part": "pen-tests",
     "title": "Support test",
     "stat": "",
-    "figure": "experiments/support_test.png",
-    "caption": "Test 5: the directed stroke test repeated on a gessoed writing board."
+    "images": [
+      {
+        "file": "experiments/support_test_ostracon.jpg",
+        "caption": "Test 5: the directed stroke test repeated on a potsherd."
+      },
+      {
+        "file": "experiments/support_test_board.png",
+        "caption": "Test 5: the directed stroke test repeated on a gessoed writing board."
+      }
+    ],
+    "caption": ""
   },
   {
     "id": "pen-tests-ink",
