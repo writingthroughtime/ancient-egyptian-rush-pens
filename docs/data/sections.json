@@ -37,6 +37,10 @@
       {
         "file": "experiments/test_pages.png",
         "caption": "Test panels for pens #1–#8 covering tests 1–4 (top row, left to right: tests 2, 1, 4; bottom row: test 3)"
+      },
+      {
+        "file": "experiments/test_pages_test_2.png",
+        "caption": "Additional panels of test 2 for Nib Finder"
       }
     ],
     "caption": "Each pen was subjected to the nib footprint test, the directed stroke test, the ink longevity test and the 𓈖 (N35) test."
